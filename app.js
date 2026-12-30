@@ -1,8 +1,8 @@
 import rsvpConfig from './rsvp-config.js'
 
 const weddingConfig = {
-  groom: '新郎姓名',
-  bride: '新娘姓名',
+  groom: '周家锐',
+  bride: '张海宁',
   groomLatin: 'GROOM',
   brideLatin: 'BRIDE',
   weddingDate: '2030-10-01T00:00:00+08:00',
