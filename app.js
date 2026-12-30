@@ -1,24 +1,31 @@
 import rsvpConfig from './rsvp-config.js'
 
 const weddingConfig = {
+const weddingConfig = {
   groom: '周家锐',
   bride: '张海宁',
-  groomLatin: 'GROOM',
-  brideLatin: 'BRIDE',
-  weddingDate: '2030-10-01T00:00:00+08:00',
-  dateDot: '2030 · 10 · 01',
-  dateCn: '2030年10月1日 · 星期二',
-  calendarMonth: 'OCT',
-  calendarDay: '01',
-  calendarYear: '2030',
-  venue: '示例市幸福区星露谷宴会厅',
-  venueShort: '星露谷宴会厅',
-  navigationUrl: 'https://uri.amap.com/search?keyword=%E7%A4%BA%E4%BE%8B%E5%B8%82%E5%B9%B8%E7%A6%8F%E5%8C%BA%E6%98%9F%E9%9C%B2%E8%B0%B7%E5%AE%B4%E4%BC%9A%E5%8E%85&src=stardew-wedding&callnative=1',
+
+  groomLatin: 'ZHOU JIARUI',
+  brideLatin: 'ZHANG HAINING',
+
+  weddingDate: '2027-04-17T00:00:00+08:00',
+  dateDot: '2027 · 04 · 17',
+  dateCn: '2027年4月17日 · 星期六',
+
+  calendarMonth: 'APR',
+  calendarDay: '17',
+  calendarYear: '2027',
+
+  venue: '阿纳迪',
+  venueShort: '阿纳迪',
+
+  navigationUrl: 'https://uri.amap.com/search?keyword=%E9%98%BF%E7%BA%B3%E8%BF%AA',
+
   schedule: [
     { label: '签到', time: '待确认', description: '领取今日任务，与老朋友相见' },
-    { label: '仪式', time: '待确认', description: '见证拥抱、誓言与交换戒指' },
-    { label: '喜宴', time: '待确认', description: '共享一场丰盛的秋日宴席' },
-    { label: '合影', time: '待确认', description: '保存这一份快乐存档' },
+    { label: '仪式', time: '待确认', description: '见证我们的幸福时刻' },
+    { label: '喜宴', time: '待确认', description: '共享甜蜜与喜悦' },
+    { label: '合影', time: '待确认', description: '记录我们的幸福存档' },
   ],
 }
 
