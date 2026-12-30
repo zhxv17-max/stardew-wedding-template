@@ -15,10 +15,10 @@ const weddingConfig = {
   calendarDay: '17',
   calendarYear: '2027',
 
-  venue: '阿纳迪',
-  venueShort: '阿纳迪',
+  venue: '上海阿纳迪酒店',
+  venueShort: '上海阿纳迪酒店',
 
-  navigationUrl: 'https://uri.amap.com/search?keyword=%E9%98%BF%E7%BA%B3%E8%BF%AA',
+  navigationUrl: 'https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E9%98%BF%E7%BA%B3%E8%BF%AA%E9%85%92%E5%BA%97',
 
   schedule: [
     { label: '签到', time: '待确认', description: '领取今日任务，与老朋友相见' },
