@@ -28,7 +28,6 @@ const weddingConfig = {
   ],
 }
 
-const contentValues = {
   couple: `${weddingConfig.groom} × ${weddingConfig.bride}`,
   coupleAmp: `${weddingConfig.groom} & ${weddingConfig.bride}`,
   groomLatin: weddingConfig.groomLatin,
