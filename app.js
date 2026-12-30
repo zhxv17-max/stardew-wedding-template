@@ -1,39 +1,41 @@
+
 import rsvpConfig from './rsvp-config.js'
 
 const weddingConfig = {
-  groom: '新郎姓名',
-  bride: '新娘姓名',
-  groomLatin: 'GROOM',
-  brideLatin: 'BRIDE',
-  weddingDate: '2030-10-01T00:00:00+08:00',
-  dateDot: '2030 · 10 · 01',
-  dateCn: '2030年10月1日 · 星期二',
-  calendarMonth: 'OCT',
-  calendarDay: '01',
-  calendarYear: '2030',
-  venue: '示例市幸福区星露谷宴会厅',
-  venueShort: '星露谷宴会厅',
-  navigationUrl: 'https://uri.amap.com/search?keyword=%E7%A4%BA%E4%BE%8B%E5%B8%82%E5%B9%B8%E7%A6%8F%E5%8C%BA%E6%98%9F%E9%9C%B2%E8%B0%B7%E5%AE%B4%E4%BC%9A%E5%8E%85&src=stardew-wedding&callnative=1',
+  groom: '周家锐',
+  bride: '张海宁',
+
+  groomLatin: 'ZHOU JIARUI',
+  brideLatin: 'ZHANG HAINING',
+
+  weddingDate: '2027-04-17T00:00:00+08:00',
+  dateDot: '2027 · 04 · 17',
+  dateCn: '2027年4月17日 · 星期六',
+
+  calendarMonth: 'APR',
+  calendarDay: '17',
+  calendarYear: '2027',
+
+  venue: '上海阿纳迪酒店',
+  venueShort: '上海阿纳迪酒店',
+
+  navigationUrl: 'https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E9%98%BF%E7%BA%B3%E8%BF%AA%E9%85%92%E5%BA%97',
+
   schedule: [
     { label: '签到', time: '待确认', description: '领取今日任务，与老朋友相见' },
-    { label: '仪式', time: '待确认', description: '见证拥抱、誓言与交换戒指' },
-    { label: '喜宴', time: '待确认', description: '共享一场丰盛的秋日宴席' },
-    { label: '合影', time: '待确认', description: '保存这一份快乐存档' },
+    { label: '仪式', time: '待确认', description: '见证我们的幸福时刻' },
+    { label: '喜宴', time: '待确认', description: '共享甜蜜与喜悦' },
+    { label: '合影', time: '待确认', description: '记录我们的幸福存档' },
   ],
 }
 
 const contentValues = {
-  couple: `${weddingConfig.groom} × ${weddingConfig.bride}`,
-  coupleAmp: `${weddingConfig.groom} & ${weddingConfig.bride}`,
+  groom: weddingConfig.groom,
+  bride: weddingConfig.bride,
   groomLatin: weddingConfig.groomLatin,
   brideLatin: weddingConfig.brideLatin,
-  dateDot: weddingConfig.dateDot,
-  dateCn: weddingConfig.dateCn,
-  calendarMonth: weddingConfig.calendarMonth,
-  calendarDay: weddingConfig.calendarDay,
-  calendarYear: weddingConfig.calendarYear,
+  date: weddingConfig.dateCn,
   venue: weddingConfig.venue,
-  venueShort: weddingConfig.venueShort,
 }
 
 document.querySelectorAll('[data-content]').forEach((element) => {
@@ -43,33 +45,41 @@ document.querySelectorAll('[data-content]').forEach((element) => {
 })
 
 const scheduleGrid = document.querySelector('[data-content="schedule"]')
-weddingConfig.schedule.forEach((item, index) => {
-  const article = document.createElement('article')
-  article.className = 'schedule-item'
+if (scheduleGrid) {
+  weddingConfig.schedule.forEach((item, index) => {
+    const article = document.createElement('article')
+    article.className = 'schedule-item'
 
-  const number = document.createElement('span')
-  number.className = 'schedule-index'
-  number.textContent = String(index + 1).padStart(2, '0')
+    const number = document.createElement('span')
+    number.className = 'schedule-index'
+    number.textContent = String(index + 1).padStart(2, '0')
 
-  const heading = document.createElement('b')
-  heading.textContent = item.label
-  const time = document.createElement('small')
-  time.textContent = item.time
-  heading.append(time)
+    const heading = document.createElement('b')
+    heading.textContent = item.label
 
-  const description = document.createElement('p')
-  description.textContent = item.description
-  article.append(number, heading, description)
-  scheduleGrid.append(article)
-})
+    const time = document.createElement('small')
+    time.textContent = item.time
+    heading.append(time)
+
+    const description = document.createElement('p')
+    description.textContent = item.description
+
+    article.append(number, heading, description)
+    scheduleGrid.append(article)
+  })
+}
 
 const weddingDate = new Date(weddingConfig.weddingDate)
 const days = Math.max(0, Math.ceil((weddingDate.getTime() - Date.now()) / 86400000))
-document.querySelector('#days-count').textContent = String(days)
+const daysCount = document.querySelector('#days-count')
+if (daysCount) daysCount.textContent = String(days)
 
 document.querySelectorAll('[data-scroll]').forEach((button) => {
   button.addEventListener('click', () => {
-    document.querySelector(button.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    document.querySelector(button.dataset.scroll)?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
   })
 })
 
@@ -77,7 +87,12 @@ if (rsvpConfig.enabled) {
   document.querySelectorAll('[data-rsvp-ui], [data-rsvp-shortcut]').forEach((element) => {
     element.hidden = false
   })
-  import('./rsvp-client.js').then(({ initializeRsvp }) => initializeRsvp(rsvpConfig))
+
+  import('./rsvp-client.js').then(({ initializeRsvp }) => {
+    initializeRsvp(rsvpConfig)
+  }).catch((error) => {
+    console.error('RSVP 初始化失败：', error)
+  })
 }
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -92,6 +107,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }),
     { threshold: 0.12, rootMargin: '0px 0px -4% 0px' },
   )
+
   revealElements.forEach((element) => observer.observe(element))
 
   const animationObserver = new IntersectionObserver(
@@ -100,19 +116,24 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }),
     { rootMargin: '25% 0px' },
   )
-  document.querySelectorAll('.hero, .story-section, .ending').forEach((region) => animationObserver.observe(region))
+
+  document.querySelectorAll('.hero, .story-section, .ending').forEach((region) => {
+    animationObserver.observe(region)
+  })
 } else {
   revealElements.forEach((element) => element.classList.add('is-visible'))
 }
 
 const stars = document.querySelector('.sky-stars')
-for (let index = 0; index < 34; index += 1) {
-  const star = document.createElement('i')
-  star.style.left = `${(index * 37 + 11) % 97}%`
-  star.style.top = `${(index * 53 + 7) % 82}%`
-  star.style.setProperty('--twinkle', `${1.4 + (index % 5) * 0.35}s`)
-  star.style.animationDelay = `${-(index % 7) * 0.27}s`
-  stars.append(star)
+if (stars) {
+  for (let index = 0; index < 34; index += 1) {
+    const star = document.createElement('i')
+    star.style.left = `${(index * 37 + 11) % 97}%`
+    star.style.top = `${(index * 53 + 7) % 82}%`
+    star.style.setProperty('--twinkle', `${1.4 + (index % 5) * 0.35}s`)
+    star.style.animationDelay = `${-(index % 7) * 0.27}s`
+    stars.append(star)
+  }
 }
 
 document.querySelectorAll('.pixel-petals').forEach((petalField, fieldIndex) => {
@@ -127,24 +148,34 @@ document.querySelectorAll('.pixel-petals').forEach((petalField, fieldIndex) => {
 
 if (!reducedMotion.matches) {
   const heroMountains = document.querySelector('.hero-mountains')
-  let parallaxFrame
-  let lastParallaxOffset
-  const updateParallax = () => {
-    const offset = Math.min(window.scrollY * 0.055, 30)
-    if (offset !== lastParallaxOffset) {
-      heroMountains.style.setProperty('--parallax-y', `${offset}px`)
-      lastParallaxOffset = offset
+
+  if (heroMountains) {
+    let parallaxFrame
+    let lastParallaxOffset
+
+    const updateParallax = () => {
+      const offset = Math.min(window.scrollY * 0.055, 30)
+
+      if (offset !== lastParallaxOffset) {
+        heroMountains.style.setProperty('--parallax-y', `${offset}px`)
+        lastParallaxOffset = offset
+      }
+
+      parallaxFrame = undefined
     }
-    parallaxFrame = undefined
+
+    window.addEventListener('scroll', () => {
+      if (!parallaxFrame) {
+        parallaxFrame = window.requestAnimationFrame(updateParallax)
+      }
+    }, { passive: true })
   }
-  window.addEventListener('scroll', () => {
-    if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax)
-  }, { passive: true })
 }
 
 const music = document.querySelector('#wedding-music')
 const musicButton = document.querySelector('#music-toggle')
 const audioStatus = document.querySelector('#audio-status')
+
 let fadeFrame
 let resumeAfterVisibility = false
 let fileUnavailable = false
@@ -155,9 +186,15 @@ let synthTimer
 let synthStopTimer
 let noteIndex = 0
 
-const synthMelody = [261.63, 329.63, 392, 523.25, 392, 329.63, 293.66, 349.23, 440, 587.33, 440, 349.23]
+const synthMelody = [
+  261.63, 329.63, 392, 523.25,
+  392, 329.63, 293.66, 349.23,
+  440, 587.33, 440, 349.23,
+]
 
 function setMusicState(playing) {
+  if (!musicButton || !audioStatus) return
+
   musicButton.classList.toggle('playing', playing)
   musicButton.setAttribute('aria-pressed', String(playing))
   musicButton.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐')
@@ -165,24 +202,38 @@ function setMusicState(playing) {
 }
 
 function fadeVolume(target, duration = 650) {
+  if (!music) return Promise.resolve()
+
   window.cancelAnimationFrame(fadeFrame)
+
   const start = music.volume
   const startedAt = performance.now()
+
   return new Promise((resolve) => {
     const step = (now) => {
       const progress = Math.min(1, (now - startedAt) / duration)
       music.volume = start + (target - start) * progress
-      if (progress < 1) fadeFrame = window.requestAnimationFrame(step)
-      else resolve()
+
+      if (progress < 1) {
+        fadeFrame = window.requestAnimationFrame(step)
+      } else {
+        resolve()
+      }
     }
+
     fadeFrame = window.requestAnimationFrame(step)
   })
 }
 
 function ensureSynth() {
   const AudioContextClass = window.AudioContext || window.webkitAudioContext
-  if (!AudioContextClass) throw new Error('Web Audio API is unavailable')
+
+  if (!AudioContextClass) {
+    throw new Error('Web Audio API is unavailable')
+  }
+
   synthContext ||= new AudioContextClass()
+
   if (!synthMaster) {
     synthMaster = synthContext.createGain()
     synthMaster.gain.value = 0.0001
@@ -193,10 +244,16 @@ function ensureSynth() {
 function playSynthNote(frequency) {
   const oscillator = synthContext.createOscillator()
   const gain = synthContext.createGain()
+
   oscillator.type = 'square'
   oscillator.frequency.value = frequency
+
   gain.gain.setValueAtTime(0.8, synthContext.currentTime)
-  gain.gain.exponentialRampToValueAtTime(0.001, synthContext.currentTime + 0.22)
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    synthContext.currentTime + 0.22,
+  )
+
   oscillator.connect(gain).connect(synthMaster)
   oscillator.start()
   oscillator.stop(synthContext.currentTime + 0.23)
@@ -204,43 +261,76 @@ function playSynthNote(frequency) {
 
 async function startSynthMusic() {
   if (synthTimer) return
+
   try {
     ensureSynth()
+
     window.clearTimeout(synthStopTimer)
     await synthContext.resume()
+
     synthMaster.gain.cancelScheduledValues(synthContext.currentTime)
-    synthMaster.gain.setValueAtTime(Math.max(0.0001, synthMaster.gain.value), synthContext.currentTime)
-    synthMaster.gain.linearRampToValueAtTime(0.2, synthContext.currentTime + 0.55)
+    synthMaster.gain.setValueAtTime(
+      Math.max(0.0001, synthMaster.gain.value),
+      synthContext.currentTime,
+    )
+    synthMaster.gain.linearRampToValueAtTime(
+      0.2,
+      synthContext.currentTime + 0.55,
+    )
+
     playSynthNote(synthMelody[noteIndex])
+
     synthTimer = window.setInterval(() => {
       noteIndex = (noteIndex + 1) % synthMelody.length
       playSynthNote(synthMelody[noteIndex])
     }, 310)
+
     currentMusicMode = 'synth'
     setMusicState(true)
-    audioStatus.textContent = '未检测到背景音乐文件，正在播放合成像素旋律'
+
+    if (audioStatus) {
+      audioStatus.textContent = '未检测到背景音乐文件，正在播放合成像素旋律'
+    }
   } catch {
     currentMusicMode = undefined
     setMusicState(false)
-    audioStatus.textContent = '浏览器暂未允许播放背景音乐，请检查静音设置后重试'
+
+    if (audioStatus) {
+      audioStatus.textContent = '浏览器暂未允许播放背景音乐，请检查静音设置后重试'
+    }
   }
 }
 
 function stopSynthMusic() {
   window.clearInterval(synthTimer)
   synthTimer = undefined
+
   if (!synthContext || !synthMaster) return
+
   synthMaster.gain.cancelScheduledValues(synthContext.currentTime)
-  synthMaster.gain.setValueAtTime(Math.max(0.0001, synthMaster.gain.value), synthContext.currentTime)
-  synthMaster.gain.exponentialRampToValueAtTime(0.0001, synthContext.currentTime + 0.28)
-  synthStopTimer = window.setTimeout(() => synthContext.suspend(), 320)
+  synthMaster.gain.setValueAtTime(
+    Math.max(0.0001, synthMaster.gain.value),
+    synthContext.currentTime,
+  )
+  synthMaster.gain.exponentialRampToValueAtTime(
+    0.0001,
+    synthContext.currentTime + 0.28,
+  )
+
+  synthStopTimer = window.setTimeout(() => {
+    synthContext.suspend()
+  }, 320)
 }
 
 function isMusicPlaying() {
-  return currentMusicMode === 'synth' ? Boolean(synthTimer) : currentMusicMode === 'file' && !music.paused
+  return currentMusicMode === 'synth'
+    ? Boolean(synthTimer)
+    : currentMusicMode === 'file' && music && !music.paused
 }
 
 async function playMusic() {
+  if (!music) return
+
   if (fileUnavailable) {
     await startSynthMusic()
     return
@@ -249,8 +339,10 @@ async function playMusic() {
   try {
     music.volume = 0
     await music.play()
+
     currentMusicMode = 'file'
     setMusicState(true)
+
     await fadeVolume(0.2)
   } catch (error) {
     if (music.error || error?.name === 'NotSupportedError') {
@@ -258,8 +350,12 @@ async function playMusic() {
       await startSynthMusic()
       return
     }
+
     setMusicState(false)
-    audioStatus.textContent = '浏览器暂未允许播放背景音乐'
+
+    if (audioStatus) {
+      audioStatus.textContent = '浏览器暂未允许播放背景音乐'
+    }
   }
 }
 
@@ -269,35 +365,53 @@ async function pauseMusic() {
     setMusicState(false)
     return
   }
+
+  if (!music) return
+
   await fadeVolume(0, 320)
   music.pause()
   setMusicState(false)
 }
 
-music.addEventListener('canplay', () => { fileUnavailable = false }, { once: true })
-music.addEventListener('error', () => {
-  fileUnavailable = true
-  if (currentMusicMode === 'file') startSynthMusic()
-})
-musicButton.addEventListener('click', () => { isMusicPlaying() ? pauseMusic() : playMusic() })
-window.setTimeout(() => { playMusic() }, 0)
+if (music && musicButton && audioStatus) {
+  music.addEventListener('canplay', () => {
+    fileUnavailable = false
+  }, { once: true })
 
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    resumeAfterVisibility = isMusicPlaying()
-    if (resumeAfterVisibility) {
-      music.pause()
-      stopSynthMusic()
-      setMusicState(false)
+  music.addEventListener('error', () => {
+    fileUnavailable = true
+
+    if (currentMusicMode === 'file') {
+      startSynthMusic()
     }
-  } else if (resumeAfterVisibility) {
-    resumeAfterVisibility = false
-    playMusic()
-  }
-})
+  })
 
-window.addEventListener('pagehide', () => {
-  music.pause()
-  stopSynthMusic()
-  window.cancelAnimationFrame(fadeFrame)
-})
+  musicButton.addEventListener('click', () => {
+    isMusicPlaying() ? pauseMusic() : playMusic()
+  })
+
+  window.setTimeout(() => {
+    playMusic()
+  }, 0)
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      resumeAfterVisibility = isMusicPlaying()
+
+      if (resumeAfterVisibility) {
+        music.pause()
+        stopSynthMusic()
+        setMusicState(false)
+      }
+    } else if (resumeAfterVisibility) {
+      resumeAfterVisibility = false
+      playMusic()
+    }
+  })
+
+  window.addEventListener('pagehide', () => {
+    music.pause()
+    stopSynthMusic()
+    window.cancelAnimationFrame(fadeFrame)
+  })
+}
