@@ -1,4 +1,3 @@
-import rsvpConfig from './rsvp-config.js'
 
 const weddingConfig = {
   groom: '周家锐',
